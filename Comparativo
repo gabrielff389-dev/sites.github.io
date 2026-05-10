@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas Operacionais: Livres vs Pagos</title>
+    <!-- Google Fonts: Matrix Style -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff0000;
+            --primary-glow: rgba(255, 0, 0, 0.7);
+            --bg-hero: rgba(26, 0, 0, 0.8);
+            --border-alpha: rgba(255, 0, 0, 0.2);
+            --shadow-alpha: rgba(255, 0, 0, 0.3);
+            --animation-speed: 2s;
+        }
+
+        .blue-theme {
+            --primary-color: #00d4ff;
+            --primary-glow: rgba(0, 212, 255, 0.7);
+            --bg-hero: rgba(0, 20, 40, 0.8);
+            --border-alpha: rgba(0, 212, 255, 0.2);
+            --shadow-alpha: rgba(0, 212, 255, 0.3);
+            --animation-speed: 4s; /* Animação mais lenta para o tema 'Security' */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        canvas#matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: #000;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            font-family: 'Share Tech Mono', 'Courier New', monospace;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animação de entrada */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px var(--primary-color);
+            }
+            50% {
+                text-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--primary-color);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 var(--primary-glow);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); /* Mantém fade out */
+            }
+        }
+
+        /* Header/Navbar */
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--primary-color);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 0 20px var(--shadow-alpha);
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color);
+            animation: glow var(--animation-speed) ease-in-out infinite;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            max-width: 1200px;
+            margin-left: auto; 
+            margin-right: auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--bg-hero);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            margin-bottom: 60px;
+            animation: slideInLeft 1s ease-out;
+            box-shadow: 0 0 30px var(--border-alpha);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--primary-color);
+            font-family: 'Unispace', 'Courier New', monospace;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 64px;
+            background: linear-gradient(to bottom, #fff 50%, var(--primary-color) 50%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px var(--primary-color);
+            animation: glow var(--animation-speed) ease-in-out infinite;
+            filter: drop-shadow(0 0 15px var(--primary-glow));
+            animation: matrix-pulse var(--animation-speed) ease-in-out infinite;
+            letter-spacing: 4px;
+            padding: 10px 25px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--primary-glow);
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .hero h1::after {
+            content: '_';
+            -webkit-text-fill-color: var(--primary-color);
+            animation: cursor-blink 0.8s step-end infinite;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 30px;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ff0000;
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #ff0000;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-button:hover {
+            background: #000;
+            color: var(--primary-color);
+            box-shadow: 0 0 20px var(--primary-glow);
+            transform: scale(1.05);
+        }
+
+        .cta-button:active {
+            transform: scale(0.95);
+        }
+
+        .card-btn {
+            margin-top: 15px;
+            padding: 8px 20px;
+            font-size: 12px;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 60px;
+            animation: slideInLeft 0.8s ease-out;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+
+        section h2 {
+            font-size: 32px;
+            color: #ff0000;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #ff0000;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        section h3 {
+            font-size: 20px;
+            color: #fff;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #ff0000;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #ddd;
+            text-align: justify;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: rgba(10, 10, 10, 0.9);
+            border: 2px solid #ff0000;
+            border-radius: 5px;
+            overflow: hidden;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        th {
+            background: #ff0000;
+            color: #000;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 2px solid #ff0000;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        tr:hover {
+            background: #1a0000;
+            transition: all 0.3s ease;
+        }
+
+        /* Comparison Cards */
+        .comparison-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: rgba(10, 10, 10, 0.9);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: slideInLeft 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 0, 0, 0.1);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .card:hover {
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            transform: translateY(-10px);
+            border-color: #ff6666;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            color: #ff0000;
+            margin-bottom: 15px;
+            border-left: 0;
+        }
+
+        .card p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Pros and Cons */
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .pros, .cons {
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            background: #0a0a0a;
+        }
+
+        .pros h4, .cons h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .pros ul, .cons ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .pros li::before {
+            content: '✓ ';
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .cons li::before {
+            content: '✗ ';
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .pros li, .cons li {
+            margin-bottom: 10px;
+            color: #ddd;
+        }
+
+        /* Code/Prompts Section */
+        .prompts-section {
+            background: #0a0a0a;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .prompt-item {
+            background: #000;
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .prompt-item:hover {
+            box-shadow: 0 0 20px var(--shadow-alpha);
+            transform: translateX(10px);
+        }
+
+        .prompt-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .prompt-text {
+            color: #ccc;
+            font-family: 'Courier New', monospace;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            border-top: 3px solid var(--primary-color);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+            color: #888;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .references {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .references h3 {
+            color: var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .references a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .references a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 15px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            td, th {
+                padding: 10px;
+            }
+        }
+
+        /* Loading animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        body {
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Button animations */
+        button {
+            position: relative;
+        }
+
+        button:active {
+            animation: pulse 0.5s ease-out;
+        }
+
+        @keyframes cursor-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes matrix-pulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px var(--primary-glow)) brightness(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 25px var(--primary-color)) brightness(1.2);
+            }
+        }
+
+        /* Loading Screen Overlay */
+        #loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .loading-text {
+            color: var(--primary-color);
+            font-family: 'Courier New', monospace;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px var(--primary-color);
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            font-weight: bold;
+        }
+
+        .loading-bar {
+            width: 250px;
+            height: 2px;
+            background: #111;
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .loading-bar::after {
+            content: '';
+            position: absolute;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-color);
+            box-shadow: 0 0 15px var(--primary-color);
+            animation: loadingProgress 1.5s infinite ease-in-out;
+        }
+
+        @keyframes loadingProgress {
+            0% { left: -100%; }
+            50% { left: 0%; }
+            100% { left: 100%; }
+        }
+
+        .hide-loader {
+            opacity: 0;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-overlay">
+        <div class="loading-text">INICIALIZANDO SISTEMA...</div>
+        <div class="loading-bar"></div>
+    </div>
+
+    <!-- Matrix Rain Background -->
+    <canvas id="matrix"></canvas>
+
+    <!-- Header/Navigation -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#introducao">Introdução</a></li>
+                <li><a href="#comparativo">Comparativo</a></li>
+                <li><a href="#sistemas">Sistemas</a></li>
+                <li><a href="#analise">Análise</a></li>
+                <li><a href="#conclusao">Conclusão</a></li>
+                <li><a href="#prompts">Prompts</a></li>
+                <li><button id="theme-toggle" class="cta-button" style="padding: 5px 15px; font-size: 12px; animation: none; margin-top: -5px;">Alternar Tema</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Sistemas Operacionais</h1>
+            <p>Análise comparativa entre Sistemas Livres e Pagos</p>
+            <p style="font-size: 14px; color: #888;">Desenvolvido com apoio de Inteligência Artificial</p>
+        </section>
+
+        <!-- Introdução -->
+        <section id="introducao">
+            <h2>Introdução</h2>
+
+            <h3>O que são Sistemas Operacionais Livres?</h3>
+            <p>
+                Sistemas operacionais livres são aqueles cujo código-fonte é aberto e disponível para qualquer pessoa estudar, modificar e distribuir. O modelo de software livre promove colaboração comunitária, transparência e liberdade de uso. Os principais exemplos incluem as distribuições Linux (Ubuntu, Debian, Fedora, Linux Mint, Arch Linux) e outras plataformas de código aberto.
+            </p>
+
+            <h3>O que são Sistemas Operacionais Pagos/Proprietários?</h3>
+            <p>
+                Sistemas operacionais pagos ou proprietários têm código-fonte fechado ou parcialmente restrito. São desenvolvidos por empresas que controlam seu desenvolvimento, distribuição e uso. Exemplos incluem Microsoft Windows, macOS, Windows Server, Red Hat Enterprise Linux e ChromeOS Flex. Estes sistemas geralmente oferecem suporte oficial, atualizações garantidas e interfaces otimizadas para usuários não-técnicos.
+            </p>
+
+            <h3>Objetivo desta Análise</h3>
+            <p>
+                Este site apresenta uma comparação detalhada entre sistemas operacionais livres e pagos, analisando aspectos técnicos, econômicos, sociais e de uso profissional. O objetivo é fornecer informações que auxiliem na escolha do sistema mais adequado para diferentes contextos de uso.
+            </p>
+        </section>
+
+        <!-- Comparativo Geral -->
+        <section id="comparativo">
+            <h2>Comparativo Geral</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Critério</th>
+                        <th>Sistemas Livres</th>
+                        <th>Sistemas Pagos/Proprietários</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Modelo de Licença</strong></td>
+                        <td>Código aberto, gratuito</td>
+                        <td>Proprietário, restrito</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Custo</strong></td>
+                        <td>Geralmente gratuito</td>
+                        <td>Requer licença ou assinatura</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Código-fonte</strong></td>
+                        <td>Aberto e modificável</td>
+                        <td>Fechado ou parcialmente aberto</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Segurança</strong></td>
+                        <td>Forte controle comunitário</td>
+                        <td>Responsabilidade da empresa</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Facilidade de Uso</strong></td>
+                        <td>Varia conforme distribuição</td>
+                        <td>Geralmente amigável ao usuário</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Personalização</strong></td>
+                        <td>Alta - permite modificações completas</td>
+                        <td>Limitada - sem acesso ao código</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Suporte</strong></td>
+                        <td>Comunidade + suporte opcional pago</td>
+                        <td>Suporte oficial da empresa</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Desempenho</strong></td>
+                        <td>Otimizado para diferentes hardwares</td>
+                        <td>Requer especificações mínimas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compatibilidade</strong></td>
+                        <td>Excelente com hardware legado</td>
+                        <td>Suporte reduzido para máquinas antigas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Atualizações</strong></td>
+                        <td>Frequentes, espaçadas ou LTS</td>
+                        <td>Programadas e obrigatórias</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Público-alvo</strong></td>
+                        <td>Desenvolvedores, Servidores, Estudantes</td>
+                        <td>Usuários domésticos, Empresas, Design</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hardware</strong></td>
+                        <td>Alta compatibilidade (inclui máquinas antigas)</td>
+                        <td>Requisitos rígidos (TPM 2.0, Hardware Apple)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tipo de Kernel</strong></td>
+                        <td>Monolítico (Linux)</td>
+                        <td>Híbrido (Windows/macOS)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gerenciador de Pacotes</strong></td>
+                        <td>APT, DNF, Pacman, Flatpak</td>
+                        <td>Windows Store, App Store (MSI/DMG)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Privacidade</strong></td>
+                        <td>Alta - Sem telemetria oculta</td>
+                        <td>Moderada - Coleta telemetria por padrão</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Análise por Sistema -->
+        <section id="sistemas">
+            <h2>Sistemas em Destaque</h2>
+            
+            <h3>Sistemas livres</h3>
+            <div class="comparison-cards">
+                <div class="card">
+                    <h3><i class="fab fa-ubuntu"></i> Ubuntu</h3>
+                    <p>Focado em facilidade de uso e suporte. Ideal para iniciantes no Linux e workstations modernas.</p>
+                    <a href="https://ubuntu.com" target="_blank" class="cta-button card-btn">Saiba Mais</a>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-circle-notch"></i> Debian</h3>
+                    <p>O "Sistema Operacional Universal". Famoso por sua estabilidade extrema e compromisso com software livre.</p>
+                    <a href="https://www.debian.org" target="_blank" class="cta-button card-btn">Saiba Mais</a>
+                </div>
+                <div class="card">
+                    <h3><i class="fab fa-fedora"></i> Fedora</h3>
+                    <p>Lidera com as tecnologias mais recentes. É a base para o RHEL e focado em desenvolvedores.</p>
+                    <a href="https://fedoraproject.org" target="_blank" class="cta-button card-btn">Saiba Mais</a>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-leaf"></i> Linux Mint</h3>
+                    <p>Baseado no Ubuntu, oferece uma interface clássica e intuitiva para quem vem do Windows.</p>
+                    <a href="https://linuxmint.com" target="_blank" class="cta-button card-btn">Saiba Mais</a>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-mountain"></i> Arch Linux</h3>
+                    <p>Filosofia KISS (Keep It Simple, Stupid). O usuário monta o sistema do zero, oferecendo controle total.</p>
+                    <a href="https://archlinux.org" target="_blank" class="cta-button card-btn">Saiba Mais</a>
+                </div>
+            </div>
+
+            <h3>Sistemas pagos ou proprietários</h3>
+            <div class="comparison-cards">
+                <div class="card">
+                    <h3><i class="fab fa-windows"></i> Microsoft Windows</h3>
+                    <p>Líder absoluto em desktops. Focado em compatibilidade de software comercial e jogos (DirectX).</p>
+                    <a href="https://www.microsoft.com/windows" target="_blank" class="cta-button card-btn">Saiba Mais</a>
+                </div>
+                <div class="card">
+                    <h3><i class="fab fa-apple"></i> macOS</h3>
+                    <p>Ecossistema fechado da Apple. Focado em design, estabilidade e integração perfeita com hardware.</p>
+                    <a href="https://www.apple.com/macos" target="_blank" class="cta-button card-btn">Saiba Mais</a>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-server"></i> Windows Server</h3>
+                    <p>Versão corporativa focada em serviços de rede, Active Directory e infraestrutura Microsoft.</p>
+                    <a href="https://www.microsoft.com/windows-server" target="_blank" class="cta-button card-btn">Saiba Mais</a>
+                </div>
+                <div class="card">
+                    <h3><i class="fab fa-redhat"></i> Red Hat Enterprise Linux</h3>
+                    <p>Padrão corporativo para servidores e nuvem. Oferece suporte técnico especializado por assinatura.</p>
+                    <a href="https://www.redhat.com" target="_blank" class="cta-button card-btn">Saiba Mais</a>
+                </div>
+                <div class="card">
+                    <h3><i class="fab fa-chrome"></i> ChromeOS Flex</h3>
+                    <p>Focado em nuvem e leveza. Ideal para reviver máquinas antigas com foco em navegação web.</p>
+                    <a href="https://www.google.com/chromeos/flex/" target="_blank" class="cta-button card-btn">Saiba Mais</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Análise Detalhada -->
+        <section id="analise">
+            <h2>Análise Detalhada</h2>
+
+            <!-- Aspecto Legal e de Licença -->
+            <h3>Aspectos Legais e de Licença</h3>
+            <div class="comparison-cards">
+                <div class="card">
+                    <h3>Sistemas Livres</h3>
+                    <p><strong>Modelo:</strong> Código aberto (GPL, MIT, Apache)</p>
+                    <p><strong>Direitos:</strong> Usar, estudar, modificar e distribuir livremente</p>
+                    <p><strong>Custo:</strong> Gratuito para download e uso</p>
+                    <p><strong>Alteração:</strong> Permitida com créditos (GPL)</p>
+                </div>
+                <div class="card">
+                    <h3>Sistemas Pagos</h3>
+                    <p><strong>Modelo:</strong> Código proprietário e fechado</p>
+                    <p><strong>Direitos:</strong> Limitados - apenas uso conforme EULA</p>
+                    <p><strong>Custo:</strong> Licença única, perpétua ou por assinatura</p>
+                    <p><strong>Alteração:</strong> Proibida sem permissão da empresa</p>
+                </div>
+            </div>
+
+            <!-- Aspectos Técnicos -->
+            <h3>Aspectos Técnicos</h3>
+            
+            <h4>Desempenho e Hardware</h4>
+            <div class="comparison-cards">
+                <div class="card">
+                    <h3>Sistemas Livres</h3>
+                    <p><strong>RAM:</strong> 512MB a 2GB (distribuições leves)</p>
+                    <p><strong>CPU:</strong> Suporta processadores antigos</p>
+                    <p><strong>Armazenamento:</strong> 10-20GB</p>
+                    <p><strong>Escalabilidade:</strong> Excelente para servidores</p>
+                </div>
+                <div class="card">
+                    <h3>Sistemas Pagos</h3>
+                    <p><strong>RAM:</strong> 4GB mínimo (Windows 11)</p>
+                    <p><strong>CPU:</strong> Requisitos modernos mais rigorosos</p>
+                    <p><strong>Armazenamento:</strong> 20-30GB</p>
+                    <p><strong>Escalabilidade:</strong> Bom para desktops corporativos</p>
+                </div>
+            </div>
+
+            <!-- Aspectos de Segurança -->
+            <h3>Segurança e Privacidade</h3>
+            <div class="comparison-cards">
+                <div class="card">
+                    <h3>Sistemas Livres</h3>
+                    <p><strong>Auditoria:</strong> Código disponível para análise</p>
+                    <p><strong>Vulnerabilidades:</strong> Rápida correção comunitária</p>
+                    <p><strong>Privacidade:</strong> Sem coleta de dados obrigatória</p>
+                    <p><strong>Segurança:</strong> Usuários controlam permissões</p>
+                </div>
+                <div class="card">
+                    <h3>Sistemas Pagos</h3>
+                    <p><strong>Auditoria:</strong> Empresa responsável pela análise</p>
+                    <p><strong>Vulnerabilidades:</strong> Patches oficiais programados</p>
+                    <p><strong>Privacidade:</strong> Coleta de dados para melhorias</p>
+                    <p><strong>Segurança:</strong> Controles mais centralizados</p>
+                </div>
+            </div>
+
+            <!-- Aspectos de Compatibilidade -->
+            <h3>Compatibilidade de Software</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo de Aplicação</th>
+                        <th>Sistemas Livres</th>
+                        <th>Sistemas Pagos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Programas Comerciais</strong></td>
+                        <td>Crescente suporte (Adobe, JetBrains)</td>
+                        <td>Amplo suporte nativo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Jogos</strong></td>
+                        <td>Alternativas open-source + Proton</td>
+                        <td>Ampla biblioteca (Steam, Epic)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aplicações Profissionais</strong></td>
+                        <td>GIMP, Blender, LibreOffice, VS Code</td>
+                        <td>Microsoft Office, Adobe Creative Cloud</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ferramentas Acadêmicas</strong></td>
+                        <td>MATLAB (limitado), Python, R</td>
+                        <td>MATLAB, Mathematica, Simulink</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Drivers</strong></td>
+                        <td>Suporte comunitário + fabricantes</td>
+                        <td>Suporte oficial dos fabricantes</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Aspectos Sociais e Comunitários -->
+            <h3>Suporte e Comunidade</h3>
+            <div class="comparison-cards">
+                <div class="card">
+                    <h3>Sistemas Livres</h3>
+                    <p><strong>Comunidade:</strong> Muito ativa e colaborativa</p>
+                    <p><strong>Documentação:</strong> Abundante e em múltiplas línguas</p>
+                    <p><strong>Fóruns:</strong> Reddit, Stack Exchange, distro specifics</p>
+                    <p><strong>Suporte Pago:</strong> Opcional (Red Hat, Canonical)</p>
+                </div>
+                <div class="card">
+                    <h3>Sistemas Pagos</h3>
+                    <p><strong>Comunidade:</strong> Também ativa, mas mais oficializada</p>
+                    <p><strong>Documentação:</strong> Oficial e estruturada</p>
+                    <p><strong>Suporte:</strong> Chat, telefone, tickets</p>
+                    <p><strong>Atualizações:</strong> Garantidas e centralizadas</p>
+                </div>
+            </div>
+
+            <!-- Casos de Uso -->
+            <h3>Aplicações por Contexto</h3>
+            <div class="pros-cons">
+                <div class="pros">
+                    <h4>Melhor para Sistemas Livres:</h4>
+                    <ul>
+                        <li>Servidores e infraestrutura em nuvem</li>
+                        <li>Desenvolvimento de software</li>
+                        <li>Usuários avançados e desenvolvedores</li>
+                        <li>Educação e pesquisa acadêmica</li>
+                        <li>Projetos com orçamento limitado</li>
+                        <li>Sistemas embarcados e IoT</li>
+                        <li>Máquinas antigas (e-waste reduction)</li>
+                    </ul>
+                </div>
+                <div class="cons">
+                    <h4>Melhor para Sistemas Pagos:</h4>
+                    <ul>
+                        <li>Usuários domésticos comuns</li>
+                        <li>Empresas corporativas (suporte oficial)</li>
+                        <li>Profissionais de design e vídeo</li>
+                        <li>Jogadores (compatibilidade de games)</li>
+                        <li>Ambientes que requerem compatibilidade</li>
+                        <li>Usuários com pouco conhecimento técnico</li>
+                        <li>Segurança governamental/financeira</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusão -->
+        <section id="conclusao">
+            <h2>Conclusão e Recomendações</h2>
+
+            <h3>Qual sistema é mais indicado para uso doméstico?</h3>
+            <p>
+                Para usuários domésticos comuns, <strong>Sistemas Pagos (Windows, macOS)</strong> são mais indicados pela facilidade de instalação, suporte direto ao usuário e compatibilidade com aplicações populares. No entanto, usuários que desejam aprender e economizar podem optar por Ubuntu ou Linux Mint, que oferecem interface amigável.
+            </p>
+
+            <h3>Qual é mais indicado para empresas?</h3>
+            <p>
+                Para ambientes corporativos, a escolha depende:
+                <strong>Windows Server e macOS</strong> oferecem suporte oficial garantido e integração com software comercial.
+                <strong>Red Hat Enterprise Linux</strong> é excelente para infraestrutura de TI com suporte corporativo de alta qualidade.
+            </p>
+
+            <h3>Qual é mais indicado para servidores?</h3>
+            <p>
+                <strong>Sistemas Livres (especialmente CentOS, Ubuntu Server, Debian)</strong> dominam o mercado de servidores com aproximadamente 96% de adoção em data centers. Oferecem melhor desempenho, menor custo operacional e flexibilidade máxima.
+            </p>
+
+            <h3>Qual é mais indicado para estudantes de tecnologia?</h3>
+            <p>
+                <strong>Sistemas Livres (Ubuntu, Debian, Fedora)</strong> são altamente recomendados para estudantes de tecnologia pois permitem aprendizado profundo, acesso ao código-fonte, e preparam para carreiras em desenvolvimento e infraestrutura. Ferramentas como GCC, Python, Docker funcionam nativamente.
+            </p>
+
+            <h3>Sistemas livres podem substituir sistemas pagos?</h3>
+            <p>
+                <strong>Sim, em muitas situações:</strong>
+            </p>
+            <ul style="margin-left: 20px; margin-bottom: 20px;">
+                <li><strong>Desenvolvimento:</strong> Substituição completa com VS Code, Git, compiladores</li>
+                <li><strong>Escritório:</strong> LibreOffice substitui Office para documentos básicos</li>
+                <li><strong>Design gráfico:</strong> GIMP para edição de imagem, Inkscape para vetorial</li>
+                <li><strong>Multimídia:</strong> Blender para 3D, DaVinci Resolve para vídeo</li>
+                <li><strong>Servidores:</strong> Substituição total (99% dos servidores usam Linux)</li>
+                <li><strong>Educação:</strong> Totalmente viável para instituições educacionais</li>
+            </ul>
+            <p>
+                <strong>Limitações:</strong> Algumas aplicações profissionais específicas (Adobe CC, Autocad) ainda não têm alternativas livres totalmente viáveis. Compatibilidade com periféricos depende do fabricante.
+            </p>
+
+            <h3>Conclusão Final</h3>
+            <p>
+                A escolha entre sistemas operacionais livres e pagos não é uma questão binária. Ambos têm seus méritos. O sistema ideal depende de:
+            </p>
+            <ul style="margin-left: 20px; margin-bottom: 20px;">
+                <li><strong>Contexto de uso:</strong> pessoal, educacional, corporativo ou servidor</li>
+                <li><strong>Nível de conhecimento técnico:</strong> iniciante, intermediário ou avançado</li>
+                <li><strong>Aplicações necessárias:</strong> software específico requerido</li>
+                <li><strong>Orçamento:</strong> custo inicial e de manutenção</li>
+                <li><strong>Requisitos de suporte:</strong> comunitário, pago ou institucional</li>
+            </ul>
+            <p>
+                Uma abordagem moderna é híbrida: usar Windows/macOS para aplicações específicas e Linux para desenvolvimento, servidores e tarefas técnicas. A indústria de tecnologia reconhece o valor de ambos os ecossistemas.
+            </p>
+        </section>
+
+        <!-- Prompts Utilizados -->
+        <section id="prompts">
+            <h2>Prompts Utilizados na Criação deste Site</h2>
+            <p>Abaixo estão os prompts de Inteligência Artificial utilizados para auxiliar na criação do conteúdo, estrutura e design deste site:</p>
+
+            <div class="prompts-section">
+                <div class="prompt-item">
+                    <div class="prompt-title">Prompt 1: Conceitos Fundamentais</div>
+                    <div class="prompt-text">
+                        "Atue como professor de Sistemas Operacionais e explique de forma clara e acadêmica a diferença entre sistemas operacionais livres e proprietários, considerando aspectos legais, técnicos e sociais."
+                    </div>
+                </div>
+
+                <div class="prompt-item">
+                    <div class="prompt-title">Prompt 2: Tabela Comparativa</div>
+                    <div class="prompt-text">
+                        "Crie uma tabela comparativa detalhada entre Linux (Ubuntu, Debian, Fedora, Linux Mint, Arch Linux), Windows, macOS, Windows Server, Red Hat Enterprise Linux e ChromeOS Flex considerando: custo, segurança, desempenho, compatibilidade, suporte, facilidade de uso, personalização, atualizações e hardware requerido."
+                    </div>
+                </div>
+
+                <div class="prompt-item">
+                    <div class="prompt-title">Prompt 3: Análise de Vantagens</div>
+                    <div class="prompt-text">
+                        "Explique as vantagens e desvantagens do Ubuntu em comparação com o Windows para: (1) usuários domésticos, (2) desenvolvedores de software, (3) empresas, (4) estudantes de tecnologia. Inclua compatibilidade de software, facilidade de uso e custo total de propriedade."
+                    </div>
+                </div>
+
+                <div class="prompt-item">
+                    <div class="prompt-title">Prompt 4: Contexto de Servidores</div>
+                    <div class="prompt-text">
+                        "Explique as vantagens e desvantagens do Linux em servidores em comparação com Windows Server, incluindo: custo operacional, escalabilidade, segurança, performance, adoção no mercado, comunidade de suporte e casos de uso recomendados."
+                    </div>
+                </div>
+
+                <div class="prompt-item">
+                    <div class="prompt-title">Prompt 5: Estrutura do Site</div>
+                    <div class="prompt-text">
+                        "Crie uma estrutura de site educacional e profissional sobre comparação de sistemas operacionais livres e pagos. Inclua as seguintes seções: Introdução, Comparativo Geral, Análise Detalhada (aspectos técnicos, segurança, compatibilidade, comunidade), Recomendações por Contexto, Conclusões e Prompts Utilizados."
+                    </div>
+                </div>
+
+                <div class="prompt-item">
+                    <div class="prompt-title">Prompt 6: Design Moderno</div>
+                    <div class="prompt-text">
+                        "Gere código HTML, CSS e JavaScript para um site responsivo e moderno com design minimalista em tema matrix (cores: preto, vermelho e branco). Inclua: navegação fixa, animações ao passar o mouse, animações ao clicar, fade-in ao carregar a página, tabelas com hover effects, cards com transições suaves, e gradientes para profundidade visual."
+                    </div>
+                </div>
+
+                <div class="prompt-item">
+                    <div class="prompt-title">Prompt 7: Recomendações Práticas</div>
+                    <div class="prompt-text">
+                        "Baseado em análise técnica e mercadológica, responda as seguintes questões de forma concisa: (1) Qual sistema é mais indicado para uso doméstico? (2) Qual é mais indicado para empresas? (3) Qual é mais indicado para servidores? (4) Qual é mais indicado para estudantes de tecnologia? (5) Em quais situações sistemas livres podem substituir sistemas pagos?"
+                    </div>
+                </div>
+
+                <div class="prompt-item">
+                    <div class="prompt-title">Prompt 8: Revisão e Qualidade</div>
+                    <div class="prompt-text">
+                        "Revise o conteúdo de um site educacional sobre sistemas operacionais para: linguagem acadêmica clara, objetividade, precisão técnica, estrutura lógica, e acessibilidade. Mantenha o tom profissional e adequado para estudantes de tecnologia do ensino superior."
+                    </div>
+                </div>
+
+                <div class="prompt-item">
+                    <div class="prompt-title">Prompt 9: Responsividade</div>
+                    <div class="prompt-text">
+                        "Implemente responsividade CSS para um site funcionar perfeitamente em dispositivos móveis (max-width: 768px), tablets (768px-1024px) e desktops. Ajuste tamanhos de fonte, layout de grid, espaçamento e oculte elementos desnecessários em telas pequenas."
+                    </div>
+                </div>
+
+                <div class="prompt-item">
+                    <div class="prompt-title">Prompt 10: Acessibilidade</div>
+                    <div class="prompt-text">
+                        "Implemente melhorias de acessibilidade no site: contraste adequado de cores (WCAG AAA), navegação por teclado, atributos alt em imagens, semântica HTML correta, e fontes legíveis. Garanta que o site funcione com leitores de tela."
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Projeto Educacional: Sistemas Operacionais Livres vs Pagos</strong></p>
+        <p>Site desenvolvido com apoio de Inteligência Artificial (GPT-4 / Claude Haiku)</p>
+        <p>Todos os conteúdos foram revisados e validados pelos autores</p>
+        
+        <div class="references">
+            <h3>Referências e Recursos</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="https://www.linux.org" target="_blank">Linux.org - Comunidade Linux</a></li>
+                <li><a href="https://ubuntu.com" target="_blank">Ubuntu - Distribuição Linux</a></li>
+                <li><a href="https://www.microsoft.com/windows" target="_blank">Microsoft Windows</a></li>
+                <li><a href="https://www.apple.com/macos" target="_blank">Apple macOS</a></li>
+                <li><a href="https://www.redhat.com" target="_blank">Red Hat Enterprise Linux</a></li>
+                <li><a href="https://www.gnu.org/philosophy/free-sw.html" target="_blank">FSF - Filosofia do Software Livre</a></li>
+                <li><a href="https://opensource.org" target="_blank">Open Source Initiative</a></li>
+                <li><a href="https://www.debian.org" target="_blank">Debian Project</a></li>
+                <li><a href="https://getfedora.org" target="_blank">Fedora Project</a></li>
+                <li><a href="https://www.w3.org/WAI" target="_blank">W3C Web Accessibility Initiative</a></li>
+            </ul>
+        </div>
+
+        <p style="margin-top: 30px; font-size: 12px;">© 2026 - Projeto Educacional. Todos os direitos reservados.</p>
+        <p style="font-size: 12px; color: #888; margin-top: 5px;">Criado por <a href="https://github.com/gabrielff389-dev" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: bold;">Gabriel Henrique Da Silva <i class="fab fa-github"></i></a></p>
+    </footer>
+
+    <!-- JavaScript para interatividade -->
+    <script>
+        // Lógica de Splash Screen / Loading
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loading-overlay');
+            setTimeout(() => {
+                loader.classList.add('hide-loader');
+                // Inicia o efeito de digitação após o loader sumir
+                if (window.startTypeWriter) setTimeout(window.startTypeWriter, 500);
+            }, 2000); // 2 segundos de delay para simular o boot
+        });
+
+        // Matrix Rain Effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        let matrixColor = '#ff0000';
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズヅブプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const nums = '0123456789';
+        const alphabet = katakana + latin + nums;
+
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        const rainDrops = [];
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = 1;
+        }
+
+        const drawMatrix = () => {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = matrixColor;
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+
+        setInterval(drawMatrix, 30);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Smooth scroll para links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Função genérica de "Scramble" para renderização estilo Matrix
+        function scrambleText(element) {
+            if (element.dataset.scrambled === "true") return;
+            element.dataset.scrambled = "true";
+
+            const originalHTML = element.innerHTML;
+            const pureText = element.textContent.trim();
+            if (pureText.length === 0) return;
+
+            const originalColor = element.style.color;
+            element.style.color = matrixColor; // Usa a cor do tema (vermelho ou azul)
+
+            let iteration = 0;
+            const interval = setInterval(() => {
+                element.innerText = pureText
+                    .split("")
+                    .map((letter, index) => {
+                        if (index < iteration) return pureText[index];
+                        if (/\s/.test(letter)) return letter;
+                        return alphabet[Math.floor(Math.random() * alphabet.length)];
+                    })
+                    .join("");
+
+                if (iteration >= pureText.length) {
+                    clearInterval(interval);
+                    element.innerHTML = originalHTML;
+                    element.style.color = originalColor;
+                }
+                iteration += Math.max(1, Math.floor(pureText.length / 15));
+            }, 30);
+        }
+
+        // Animação ao rolar a página (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (['H2', 'H3', 'P', 'LI'].includes(entry.target.tagName)) {
+                        scrambleText(entry.target);
+                    } else {
+                        entry.target.style.animation = 'slideInLeft 0.8s ease-out';
+                    }
+                    observer.unobserve(entry.target); // Executa apenas uma vez
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, table, .prompts-section, section h2, section h3, section p, section li').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Efeito de clique nos botões
+        document.querySelectorAll('.cta-button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Animação de prompts ao clicar
+        document.querySelectorAll('.prompt-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+
+        // Adicionar classe active ao link da navegação ao scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.style.color = '#fff';
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = 'var(--primary-color)';
+                    link.style.textShadow = '0 0 10px var(--primary-color)';
+                }
+            });
+        });
+
+        // Lógica de Alternância de Tema
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('blue-theme');
+            if (document.body.classList.contains('blue-theme')) {
+                matrixColor = '#00d4ff';
+            } else {
+                matrixColor = '#ff0000';
+            }
+        });
+
+        // Efeito de digitação no hero
+        const heroH1 = document.querySelector('.hero h1');
+        const heroP = document.querySelector('.hero p');
+        
+        if (heroH1) {
+            const originalText = "Sistemas Operacionais";
+            heroH1.textContent = '';
+            
+            function typeWriter() {
+                let iteration = 0;
+                let interval = setInterval(() => {
+                    heroH1.textContent = originalText
+                        .split("")
+                        .map((letter, index) => {
+                            if (index < iteration) {
+                                return originalText[index];
+                            }
+                            // Retorna um caractere aleatório do alfabeto matrix definido anteriormente
+                            return alphabet[Math.floor(Math.random() * alphabet.length)];
+                        })
+                        .join("");
+
+                    if (iteration >= originalText.length) {
+                        clearInterval(interval);
+                    }
+
+                    iteration += 1 / 3; // Ajusta a velocidade com que as letras 'travam' no lugar
+                }, 30);
+            }
+            
+            // Disponibiliza para ser chamado após o loading
+            window.startTypeWriter = typeWriter;
+        }
+    </script>
+</body>
+</html>
